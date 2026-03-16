@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "ai-doctor-tts-475204",
+  "private_key_id": "06819e83df208143356ba84a81e999bc4430193d",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCt+9YFd169C0DJ\nd5ITNfivDyNPQCYBvoFipSHqFJ6n5dVQKbqlRih1vmJoBezqtb8j2E6CzF66te3S\ndgyky9L+v3vIhNLK3skAE83cvePTw8+q0gx4Tj30jBx5Q1vw1GuMIxy1WoZPcvd3\nZ5+nBegU3IBIwbt+tBl4brXbx9JbgraEbV1mUZAdWt1gIqiB5Tx/SGiGu2C/5k3e\nrrdVRsrGHS7lYytFKr+13yGnf9PuCs4MjfRAlaKEPGlOSpi4Pw+XCXApE5ap3y9F\nThahkx9jDzvsAx1OPTn19bumfaeGrlVeHJw/+8qm73GyYe/FoOz/D1lLsHA6N9Ik\nvXonPGYhAgMBAAECggEACcZWVeRI/FH/h9Ih8NZdbGhrUW6HNB3h4wroBuC1sTUm\ncOSHSfXRHBxgJvv+PYmMfZUPhCW7RL4n6GUdfLy+0/UqHS/pL+CoZkq2jCpW/HTJ\n3A0FClVLAcxFZUK1jahBipQGbuHxHdGVua2muJmKWnGw+2V3BT1VGQEPUpO9a8qq\ng5x5x/iqaIkR9ekbaAhVH3WP/EVANEKu3v5RVYO6+wpzIIqXM391oOOQVGXl9B08\nCerXXIZ+8NXwf67q6xSVZLCx0AdjPbioIXwET+O6jqohMBbGOSW12qhK6XJo46vC\nXb4sTOEbprNpUBU+N5DZxef87gNjUoVCZnWqAqPQqQKBgQDTSZclaaOS3ol+n5q7\ntIrl3RrIseZUFEOyjmgACfQmP8ZWp/37NeQEGtzDr1aV/XYit6cJidxCuRcK8C9c\nSZi8NW7l3lIBQPfsyHg2titG/RviHRvxh3yTa7HVKliYnstO5WLQZlZnMkDCl8QF\nVsYv1FCaj310LYHgPHsjC/DU0wKBgQDSzVTwnuz0ZsNKhVvAyBZCn8RCZetngdtm\nxfkZwbk7EUtuNguD51JVywoRxRyz24A3smy83qSNlszWQlYDsq6i1QNaRI3n7mcz\nUiKlqX2lVne9xgGR2RzGOBLYCpWHvSbhqBshtoGdUN8S+wNEETJAGqGf3WlDHPCP\n5KOlX5VQuwKBgQCLIRNRRH280aMyaUDHx3wLHwxrCZJE3U8yvclH9UX7BdXB7D83\nc2YhOdsTVFssy0lGVS69/jS3DxBYWI6nM6NKk9jhrwLK5pAbMGrQhCZ9SWBaBZcH\n9ZKXtLvWRVsvrKjt2+i0mB7fN10jhjJC3cAFcMZe8IvIu8qg8NKY4l0ElwKBgBfd\n34wOsk1JhTretnCxNrP8WsAZwflKHokYSQe9gzdI0f18aPlaK1xDTLSOWJ2UcIPd\n06nem0rck/x+Ljbk+Bi/fU2vDVIBD/YjioCvG+aoT45Q6MSWjEd0+c00BZIEvG44\nFjpO64XgLiF8Afam68WOPlZXPx+2GxZvkIects8ZAoGAZrdSrfBI+mjhI5OiFiM6\nd5jYOH50yfQsBmyesGo/palQdXXJOZ3vccv0SrNDMKF7pnfmemXLQZj8JigGe19u\nnDIUj0QB0NadYloMpUAX6kBhu9Eh/bHtuYbGkVrvMdL92C5PwAslb13cduwczTpG\nAxO4IUQ4z2n4hPA6aXp/mfI=\n-----END PRIVATE KEY-----\n",
+  "client_email": "tts-service@ai-doctor-tts-475204.iam.gserviceaccount.com",
+  "client_id": "107897481459159163052",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/tts-service%40ai-doctor-tts-475204.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

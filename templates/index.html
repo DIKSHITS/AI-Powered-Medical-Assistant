@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered medical assistant for instant health consultations">
+    <title>AI Powered Medical Assistant - Professional Medical Assistant</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ffffff'/><rect x='35' y='20' width='30' height='60' fill='%23ef4444' rx='3'/><rect x='20' y='35' width='60' height='30' fill='%23ef4444' rx='3'/></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body data-theme="futuristic">
+
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn" data-theme="medical" title="Medical Blue">
+            <span class="theme-icon">💙</span>
+        </button>
+        <button class="theme-btn" data-theme="dark" title="Dark Pulse">
+            <span class="theme-icon">🌙</span>
+        </button>
+        <button class="theme-btn" data-theme="white" title="Clean White">
+            <span class="theme-icon">☀️</span>
+        </button>
+        <button class="theme-btn active" data-theme="futuristic" title="Futuristic AI">
+            <span class="theme-icon">🚀</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M20 5C11.7 5 5 11.7 5 20C5 28.3 11.7 35 20 35C28.3 35 35 28.3 35 20C35 11.7 28.3 5 20 5ZM20 8C26.6 8 32 13.4 32 20C32 26.6 26.6 32 20 32C13.4 32 8 26.6 8 20C8 13.4 13.4 8 20 8ZM22 12V18H28V22H22V28H18V22H12V18H18V12H22Z"
+                        fill="currentColor" />
+                </svg>
+                <h1 class="logo-text">AI Powered Medical Assistant</h1>
+            </div>
+            <p class="tagline">Your Fingertips to Professional Healthcare</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-grid">
+
+            <!-- Left Panel: Patient Input -->
+            <section class="card input-panel">
+                <div class="card-header">
+                    <h2>🤒 Patient Input</h2>
+                    <p class="card-subtitle">Describe your symptoms</p>
+                </div>
+
+                <div class="card-body">
+                    <!-- Audio Recording -->
+                    <div class="input-group">
+                        <label for="audio-input" class="input-label">Voice Description</label>
+                        <div class="audio-recorder" id="audioRecorder">
+                            <button class="record-btn" id="recordBtn">
+                                <svg class="mic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14Z"
+                                        fill="currentColor" />
+                                    <path
+                                        d="M17 11C17 13.76 14.76 16 12 16C9.24 16 7 13.76 7 11H5C5 14.53 7.61 17.43 11 17.92V21H13V17.92C16.39 17.43 19 14.53 19 11H17Z"
+                                        fill="currentColor" />
+                                </svg>
+                                <span class="record-text">Start Recording</span>
+                            </button>
+                            <div class="recording-indicator" id="recordingIndicator">
+                                <div class="waveform">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <span class="recording-time" id="recordingTime">0:00</span>
+                            </div>
+                        </div>
+                        <audio id="audioPlayback" controls style="display: none;"></audio>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="input-group">
+                        <label for="image-input" class="input-label">Visible Symptoms (Optional)</label>
+                        <div class="image-upload" id="imageUpload">
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                            <div class="upload-area" id="uploadArea">
+                                <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="currentColor" />
+                                </svg>
+                                <p class="upload-text">Click or drag image here</p>
+                                <p class="upload-subtext">PNG, JPG, WEBP up to 10MB</p>
+                                <div class="upload-actions">
+                                    <button class="camera-btn" id="cameraBtn" type="button">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M12 15.2C13.77 15.2 15.2 13.77 15.2 12C15.2 10.23 13.77 8.8 12 8.8C10.23 8.8 8.8 10.23 8.8 12C8.8 13.77 10.23 15.2 12 15.2Z"
+                                                fill="currentColor" />
+                                            <path
+                                                d="M9 2L7.17 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4H16.83L15 2H9ZM12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17Z"
+                                                fill="currentColor" />
+                                        </svg>
+                                        Use Camera
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Camera Preview -->
+                            <div class="camera-preview" id="cameraPreview" style="display: none;">
+                                <video id="cameraVideo" autoplay playsinline></video>
+                                <div class="camera-controls">
+                                    <button class="capture-btn" id="captureBtn" type="button">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="12" cy="12" r="8" fill="currentColor" />
+                                        </svg>
+                                        Capture Photo
+                                    </button>
+                                    <button class="cancel-btn" id="cancelCameraBtn" type="button">Cancel</button>
+                                </div>
+                            </div>
+
+                            <div class="image-preview" id="imagePreview" style="display: none;">
+                                <img id="previewImg" src="" alt="Preview">
+                                <button class="remove-btn" id="removeImage" type="button">×</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button class="submit-btn" id="submitBtn" disabled>
+                        <span class="btn-text">Analyze Symptoms</span>
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16.01 11H4V13H16.01V16L20 12L16.01 8V11Z" fill="currentColor" />
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Doctor's Analysis -->
+            <section class="card output-panel">
+                <div class="card-header">
+                    <h2>👨‍⚕️ Doctor's Analysis</h2>
+                    <p class="card-subtitle">AI-powered diagnosis</p>
+                </div>
+
+                <div class="card-body">
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loadingState" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Analyzing your symptoms...</p>
+                    </div>
+
+                    <!-- Results Container -->
+                    <div class="results-container" id="resultsContainer" style="display: none;">
+                        <!-- Transcription -->
+                        <div class="result-section">
+                            <h3 class="result-title">📝 Your Symptoms</h3>
+                            <div class="result-box transcription-box">
+                                <p id="transcriptionText">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Diagnosis -->
+                        <div class="result-section">
+                            <h3 class="result-title">🩺 Diagnosis</h3>
+                            <div class="result-box diagnosis-box">
+                                <p id="diagnosisText">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Audio Response -->
+                        <div class="result-section">
+                            <h3 class="result-title">🔊 Doctor's Voice</h3>
+                            <div class="audio-player-container">
+                                <audio id="doctorAudio" controls>
+                                    Your browser does not support audio playback.
+                                </audio>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Medical Report Analyzer Section -->
+        <section class="card report-analyzer">
+            <div class="card-header">
+                <h2>📋 Medical Report Analyzer</h2>
+                <p class="card-subtitle">Upload your medical reports for AI-powered analysis</p>
+            </div>
+
+            <div class="card-body">
+                <div class="report-upload-grid">
+                    <!-- Upload Area -->
+                    <div class="report-upload-section">
+                        <h3 class="section-title">Upload Report</h3>
+                        <input type="file" id="reportInput" accept="image/*,.pdf" hidden>
+                        <div class="report-upload-area" id="reportUploadArea">
+                            <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2ZM18 20H6V4H13V9H18V20ZM8 15.01L9.41 16.42L11 14.84V19H13V14.84L14.59 16.43L16 15.01L12.01 11L8 15.01Z"
+                                    fill="currentColor" />
+                            </svg>
+                            <p class="upload-text">Click or drag your medical report here</p>
+                            <p class="upload-subtext">Supports: Lab Results, X-rays, Prescriptions (PNG, JPG, PDF)</p>
+                        </div>
+
+                        <!-- Report Preview -->
+                        <div class="report-preview" id="reportPreview" style="display: none;">
+                            <div class="preview-header">
+                                <span class="preview-filename" id="reportFilename"></span>
+                                <button class="remove-btn" id="removeReport">×</button>
+                            </div>
+                            <img id="reportPreviewImg" src="" alt="Report Preview" style="display: none;">
+                            <div class="pdf-preview" id="pdfPreview" style="display: none;">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2Z"
+                                        fill="currentColor" opacity="0.3" />
+                                </svg>
+                                <p>PDF Document Ready</p>
+                            </div>
+                        </div>
+
+                        <button class="submit-btn" id="analyzeReportBtn" disabled>
+                            <span class="btn-text">Analyze Report</span>
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 5V7H15.59L4 18.59L5.41 20L17 8.41V15H19V5H9Z" fill="currentColor" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Analysis Results -->
+                    <div class="report-results-section">
+                        <h3 class="section-title">Analysis Results</h3>
+
+                        <!-- Loading State -->
+                        <div class="loading-state" id="reportLoadingState" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Analyzing your medical report...</p>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div class="empty-state" id="reportEmptyState">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM17 13H13V17H11V13H7V11H11V7H13V11H17V13Z"
+                                    fill="currentColor" opacity="0.3" />
+                            </svg>
+                            <p>Upload a medical report to see analysis</p>
+                        </div>
+
+                        <!-- Results Container -->
+                        <div class="report-results-container" id="reportResultsContainer" style="display: none;">
+                            <div class="result-section">
+                                <h4 class="result-title">📊 Report Summary</h4>
+                                <div class="result-box">
+                                    <p id="reportSummary">-</p>
+                                </div>
+                            </div>
+
+                            <div class="result-section">
+                                <h4 class="result-title">🔬 Findings</h4>
+                                <div class="result-box">
+                                    <p id="reportFindings">-</p>
+                                </div>
+                            </div>
+
+                            <div class="result-section">
+                                <h4 class="result-title">💊 Recommendations</h4>
+                                <div class="result-box diagnosis-box">
+                                    <p id="reportRecommendations">-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nearby Hospitals Section -->
+        <section class="card hospital-finder">
+            <div class="card-header">
+                <h2>🏥 Find Nearby Hospitals & Clinics</h2>
+                <p class="card-subtitle">Locate medical facilities near you</p>
+            </div>
+
+            <div class="card-body">
+                <div class="location-controls">
+                    <button class="location-btn" id="getLocationBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 8C9.79 8 8 9.79 8 12C8 14.21 9.79 16 12 16C14.21 16 16 14.21 16 12C16 9.79 14.21 8 12 8ZM20.94 11C20.48 6.83 17.17 3.52 13 3.06V1H11V3.06C6.83 3.52 3.52 6.83 3.06 11H1V13H3.06C3.52 17.17 6.83 20.48 11 20.94V23H13V20.94C17.17 20.48 20.48 17.17 20.94 13H23V11H20.94ZM12 19C8.13 19 5 15.87 5 12C5 8.13 8.13 5 12 5C15.87 5 19 8.13 19 12C19 15.87 15.87 19 12 19Z"
+                                fill="currentColor" />
+                        </svg>
+                        <span>Use My Location</span>
+                    </button>
+                    <div class="location-status" id="locationStatus"></div>
+                </div>
+
+                <!-- Hospital List -->
+                <div class="hospital-list" id="hospitalList">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM18 14H14V18H10V14H6V10H10V6H14V10H18V14Z"
+                                fill="currentColor" opacity="0.3" />
+                        </svg>
+                        <p>Click "Use My Location" to find nearby hospitals and clinics</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ For educational purposes only. This is not a substitute for professional medical advice.</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
